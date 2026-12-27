@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: auraxl-customer-portal
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/auraxl_portal_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:auraxl-dev-only-secret-change-me-before-any-real-use-0123456789}
+    expiry-minutes: 60
+    issuer: auraxl-portal
+  seed:
+    demo-users: true
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  storage:
+    dir: ${STORAGE_DIR:./uploads}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:no-reply@auraxl.test}
+    frontend-url: ${FRONTEND_URL:http://localhost:5173}
