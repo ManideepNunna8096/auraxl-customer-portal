@@ -15,6 +15,13 @@ export default function Layout() {
   const [openQueries, setOpenQueries] = useState(0);
   const [pendingUsers, setPendingUsers] = useState(0);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const totalAlerts = unreadNotifications + openQueries + pendingUsers;
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     let cancelled = false;
@@ -51,8 +58,40 @@ export default function Layout() {
 
   return (
     <div className="shell">
-      <aside className="sidebar">
-        <img className="logo" src={logo} alt="AuraXL, Radiating Excellence" />
+      <header className="mobile-bar">
+        <button
+          type="button"
+          className="mobile-bar__menu"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Open navigation menu"
+        >
+          <span className="mobile-bar__icon">☰</span>
+          {totalAlerts > 0 && <span className="nav-badge">{totalAlerts}</span>}
+        </button>
+        <img className="mobile-bar__logo" src={logo} alt="AuraXL, Radiating Excellence" />
+      </header>
+
+      {menuOpen && (
+        <div
+          className="sidebar-backdrop"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside className={"sidebar" + (menuOpen ? " sidebar--open" : "")}>
+        <div className="sidebar__head">
+          <img className="logo" src={logo} alt="AuraXL, Radiating Excellence" />
+          <button
+            type="button"
+            className="sidebar__close"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close navigation menu"
+          >
+            ✕
+          </button>
+        </div>
+
         <nav>
           <NavLink end to="/requests" className={navClass}>
             <span>{isCustomer ? "My Requests" : "Request Queue"}</span>
@@ -87,12 +126,14 @@ export default function Layout() {
             <span>Change Password</span>
           </NavLink>
         </nav>
+
         <div className="sidebar__user">
           <strong>{user.fullName}</strong>
           <span>{user.role} · {user.organizationName}</span>
           <button className="btn btn--ghost" onClick={logout}>Sign out</button>
         </div>
       </aside>
+
       <main className="content">
         <Outlet />
       </main>

@@ -274,3 +274,147 @@ td { padding: 11px 12px; border-bottom: 1px solid #e6f1f3; white-space: nowrap; 
   border-color: #a7f3d0;
   color: #065f46;
 }
+/* Mobile & Tablet Navigation (hidden on desktop) */
+.mobile-bar,
+.sidebar__close,
+.sidebar-backdrop {
+  display: none;
+}
+
+.sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+
+  .mobile-bar__menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-bar__icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .mobile-bar__logo {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 60;
+    width: 260px;
+    max-width: 82vw;
+    height: 100vh;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    box-shadow: 0 12px 36px rgba(10, 46, 58, 0.22);
+  }
+
+  .sidebar--open {
+    transform: translateX(0);
+  }
+
+  .sidebar__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(6, 29, 38, 0.45);
+  }
+
+  .content {
+    padding: 18px 16px;
+  }
+
+  .row > * {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .content {
+    padding: 14px 12px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+  }
+
+  .stepper {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 14px 6px;
+  }
+
+  .step {
+    min-width: 78px;
+    flex: 0 0 auto;
+  }
+
+  .bubble {
+    max-width: 92%;
+  }
+
+  .tab {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+}
